@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>莲花北幼儿园小三班 - 教师节快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .teachers-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .teacher-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .teacher-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+            font-weight: bold;
+        }
+
+        .teacher-name {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .teacher-desc {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .gallery-section {
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .message-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .message-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .message-content {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .admin-panel {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 2px solid #e74c3c;
+        }
+
+        .admin-title {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .upload-form input,
+        .upload-form textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .upload-form button {
+            background: #27ae60;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+        .upload-form button:hover {
+            background: #219a52;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #7f8c8d;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .teachers-section {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌺 莲花北幼儿园小三班</h1>
+            <p>献给最敬爱的老师们 - 教师节快乐！</p>
+        </header>
+
+        <section class="teachers-section">
+            <div class="teacher-card">
+                <div class="teacher-avatar">李</div>
+                <h3 class="teacher-name">李老师</h3>
+                <p class="teacher-desc">细心呵护，温暖如春</p>
+            </div>
+            
+            <div class="teacher-card">
+                <div class="teacher-avatar">袁</div>
+                <h3 class="teacher-name">袁袁老师</h3>
+                <p class="teacher-desc">活泼开朗，创意无限</p>
+            </div>
+            
+            <div class="teacher-card">
+                <div class="teacher-avatar">钟</div>
+                <h3 class="teacher-name">钟钟老师</h3>
+                <p class="teacher-desc">耐心教导，润物无声</p>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">📸 美好时光记忆</h2>
+            <div class="gallery-grid" id="gallery">
+                <!-- 照片将通过JavaScript动态加载 -->
+            </div>
+        </section>
+
+        <section class="message-section">
+            <h2 class="message-title">💌 家长心声</h2>
+            <div class="message-content">
+                <p>亲爱的老师们：</p>
+                <p>感谢您们用爱心和耐心陪伴孩子们成长，您们的辛勤付出我们看在眼里，记在心里。</p>
+                <p>我们家长会全力配合老师的工作，家园共育，共同为孩子们创造美好的成长环境！</p>
+                <p>祝您们教师节快乐，身体健康，工作顺利！</p>
+            </div>
+        </section>
+
+        <!-- 移除老师管理面板 -->
+        
+        <footer>
+            <p>© 2025 莲花北幼儿园小三班韩清枢家长敬上</p>
+        </footer>
+    </div>
+
+    <script>
+        // 从API获取照片素材数据
+        let galleryData = [];
+
+        // 从API获取照片数据
+        async function fetchGalleryData() {
+            try {
+                const response = await fetch('/api/photos');
+                galleryData = await response.json();
+                renderGallery();
+            } catch (error) {
+                console.error('获取照片数据失败:', error);
+                // 使用默认数据作为后备
+                galleryData = [
+                    {
+                        src: 'https://via.placeholder.com/200x200/f0f8fc/333333?text=课堂互动',
+                        title: '课堂互动',
+                        desc: '李老师正在指导小朋友做手工'
+                    },
+                    {
+                        src: 'https://via.placeholder.com/200x200/f0f8fc/333333?text=户外活动',
+                        title: '户外活动',
+                        desc: '袁袁老师带领小朋友做游戏'
+                    },
+                    {
+                        src: 'https://via.placeholder.com/200x200/f0f8fc/333333?text=音乐时光',
+                        title: '音乐时光',
+                        desc: '钟钟老师和小朋友一起唱歌'
+                    },
+                    {
+                        src: 'https://via.placeholder.com/200x200/f0f8fc/333333?text=阅读时间',
+                        title: '阅读时间',
+                        desc: '三位老师一起给小朋友讲故事'
+                    }
+                ];
+                renderGallery();
+            }
+        }
+
+        // 渲染照片库
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = galleryData.map(item => `
+                <div class="gallery-item">
+                    <img src="${item.src}" alt="${item.title}">
+                    <div class="gallery-caption">
+                        <strong>${item.title}</strong>
+                        <p>${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchGalleryData();
+            
+            // 显示温馨提示
+            setTimeout(() => {
+                console.log('%c👩‍🏫 教师节快乐！', 'color: #e74c3c; font-size: 20px; font-weight: bold;');
+                console.log('%c感谢您们对孩子们的辛勤付出！', 'color: #2c3e50; font-size: 16px;');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
