@@ -7,36 +7,47 @@ const PORT = 3000;
 // 静态文件服务
 app.use(express.static(__dirname));
 
-// 简单的照片数据API
+// 支持视频和图片的素材数据API
 app.get('/api/photos', (req, res) => {
-    const photos = [
+    const media = [
         {
-            src: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2YwZjhmYyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjgwIiByPSIzMCIgZmlsbD0iI2ZmY2E1NyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9IiNmZmYwZjAiLz48dGV4dCB4PSIxMDAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzMzIj7pgInmi6nlm77niYc8L3RleHQ+PC9zdmc+',
-            title: '课堂互动',
-            desc: '李老师正在指导小朋友做手工',
+            src: '/img_src/li_hqs1.jpg',
+            desc: '李老师和韩清枢小朋友',
             type: 'image'
         },
         {
-            src: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2YwZjhmYyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjgwIiByPSIzMCIgZmlsbD0iI2ZmY2E1NyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9IiNmZmYwZjAiLz48dGV4dCB4PSIxMDAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzMzIj7pgInmi6nlm77niYc8L3RleHQ+PC9zdmc+',
-            title: '户外活动',
-            desc: '袁袁老师带领小朋友做游戏',
+            src: '/img_src/yuan2.mp4',
+            desc: '袁袁老师给小朋友上课',
+            type: 'video'
+        },
+        {
+            src: '/img_src/zhong.mp4',
+            desc: '钟钟老师陪小朋友午睡',
+            type: 'video'
+        },
+        {
+            src: '/img_src/yuan_hqs2.jpg',
+            desc: '袁袁老师演练接放学',
             type: 'image'
         },
         {
-            src: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2YwZjhmYyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjgwIiByPSIzMCIgZmlsbD0iI2ZmY2E1NyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9IiNmZmYwZjAiLz48dGV4dCB4PSIxMDAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzMzIj7pgInmi6nlm77niYc8L3RleHQ+PC9zdmc+',
-            title: '音乐时光',
-            desc: '钟钟老师和小朋友一起唱歌',
-            type: 'image'
+            src: '/img_src/li2.mp4',
+            desc: '李老师带小朋友玩游戏',
+            type: 'video'
         },
         {
-            src: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2YwZjhmYyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjgwIiByPSIzMCIgZmlsbD0iI2ZmY2E1NyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9IiNmZmYwZjAiLz48dGV4dCB4PSIxMDAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzMzIj7pgInmi6nlm77niYc8L3RleHQ+PC9zdmc+',
-            title: '阅读时间',
-            desc: '三位老师一起给小朋友讲故事',
+            src: '/img_src/yuan_xie.mp4',
+            desc: '小谢老师带小朋友玩游戏',
+            type: 'video'
+        },
+        {
+            src: '/img_src/all.png',
+            desc: '全家福',
             type: 'image'
         }
     ];
     
-    res.json(photos);
+    res.json(media);
 });
 
 app.listen(PORT, () => {
